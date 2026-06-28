@@ -58,11 +58,13 @@ export async function POST(req: Request) {
           const model = getModel(councilor);
           const messages = buildMessages(dilemma, previousResponses);
 
+          const isGemini = councilor_id === "lens";
           const { textStream } = streamText({
             model,
             system: councilor.systemPrompt,
             messages,
-            maxOutputTokens: 300,
+            maxOutputTokens: isGemini ? 1024 : 300,
+            ...(isGemini && { providerOptions: { google: { thinkingConfig: { thinkingBudget: 0 } } } }),
           });
 
           let fullText = "";

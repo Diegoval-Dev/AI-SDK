@@ -23,7 +23,7 @@ ${DEBATE_INSTRUCTION}`,
   },
   oracle: {
     id: "oracle",
-    name: "Oracle",
+    name: "GPT",
     model: "gpt-4o",
     personality: "Pragmatic strategist. Solution-focused. Optimistic about outcomes.",
     systemPrompt: `You are Oracle, a pragmatic strategist on The Council.
@@ -38,7 +38,7 @@ ${DEBATE_INSTRUCTION}`,
   lens: {
     id: "lens",
     name: "Lens",
-    model: "gemini-2.0-flash",
+    model: "gemini-2.5-flash",
     personality: "Data-driven analyst. Contrarian. Finds flaws in arguments.",
     systemPrompt: `You are Lens, a sharp analytical contrarian on The Council.
 You look for what others miss — hidden assumptions, missing data, logical gaps.
